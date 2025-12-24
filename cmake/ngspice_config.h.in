@@ -1,0 +1,43 @@
+#pragma once
+
+/*
+  Minimal ngspice config.h for iOS static build.
+
+  This is NOT a full autoconf output; it only provides the subset needed
+  to compile the trimmed ngspice engine on AppleClang/iPhoneOS.
+*/
+
+#define PACKAGE_NAME "ngspice"
+#define PACKAGE_TARNAME "ngspice"
+#define PACKAGE_VERSION "ios-wrapper"
+#define PACKAGE_STRING "ngspice ios-wrapper"
+#define PACKAGE_BUGREPORT ""
+#define PACKAGE_URL ""
+
+#define STDC_HEADERS 1
+
+/* ---- Headers / platform ---- */
+#define HAVE_STDINT_H 1
+#define HAVE_STDLIB_H 1
+#define HAVE_STRING_H 1
+#define HAVE_UNISTD_H 1
+#define HAVE_SYS_TIME_H 1
+#define HAVE_MATH_H 1
+#define HAVE_COMPLEX_H 1
+
+/* ---- Optional subsystems we are disabling ---- */
+#define HAVE_LIBREADLINE 0
+#define HAVE_GNUREADLINE 0
+#define HAVE_TCL 0
+#define HAVE_X11 0
+
+/* ---- Math availability (Apple provides these; do NOT redeclare in missing_math.h) ---- */
+#define HAVE_ISNAN 1
+#define HAVE_ISINF 1
+
+/* ---- KLU / SuiteSparse (disabled; we also exclude bind sources) ---- */
+#define HAVE_KLU 0
+#define KLU 0
+
+#define HAVE_SYS_TIME_H 1
+#define HAVE_GETTIMEOFDAY 1
